@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blockchain Log Peminjaman Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Log Peminjaman Alat Praktikum</h1>
+    <p>Hybrid Blockchain &middot; MySQL (off-chain) + Hash Chain SHA-256 (on-chain)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Status Keamanan</h2>
+      <div class="row">
+        <button id="btnVerify">Verifikasi Integritas Blockchain</button>
+        <span id="statusBadge" class="badge">BELUM DIVERIFIKASI</span>
+      </div>
+      <p id="statusPesan" class="muted"></p>
+      <ul id="masalahList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Form Peminjaman</h2>
+      <form id="formPinjam">
+        <label>Nama Peminjam <input id="nama_peminjam" required></label>
+        <label>NIM <input id="nim" required></label>
+        <label>Nama Alat <input id="nama_alat" required></label>
+        <label>Tanggal Pinjam <input id="tanggal_pinjam" type="date" required></label>
+        <button type="submit">Catat Peminjaman</button>
+      </form>
+      <p id="formPesan" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Riwayat Peminjaman</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Nama</th><th>NIM</th><th>Alat</th><th>Tanggal</th></tr></thead>
+          <tbody id="tabelBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Visualisasi Rantai Blok</h2>
+      <div id="chain" class="chain"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
